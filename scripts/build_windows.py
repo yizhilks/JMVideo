@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 if sys.platform != 'win32' or sys.version_info[:2] != (3,13) or sys.maxsize < 2**32:
     raise SystemExit('Use Windows x64 and Python 3.13')
-version = '3.13.11'
+version = '.'.join(map(str, sys.version_info[:3]))
 url = f'https://www.python.org/ftp/python/{version}/python-{version}-embed-amd64.zip'
 with tempfile.TemporaryDirectory() as path:
     runtime = Path(path)/'runtime'
@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as path:
         z.extractall(runtime)
     verify = """$s=Get-AuthenticodeSignature -FilePath .\\python.exe
 if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'Python Software Foundation'){exit 1}"""
-    subprocess.run(['powershell.exe','-NoProfile','-Command',verify],cwd=runtime,check=True)
+    subprocess.run(['pwsh.exe','-NoProfile','-Command',verify],cwd=runtime,check=True)
     (runtime/'python313._pth').write_text('python313.zip\n.\npackages\n..\n',encoding='ascii')
     subprocess.run([sys.executable,'-m','pip','install','--only-binary=:all:', '--no-compile',
                     '--target', str(runtime/'packages'),'-r','requirements.txt'],check=True,cwd=ROOT)
