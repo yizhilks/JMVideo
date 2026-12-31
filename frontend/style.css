@@ -1,0 +1,191 @@
+:root,.page {
+  color-scheme:light;
+  --bg:#fff; --ink:#1c1c1e; --body:#45464a; --sub:#707277;
+  --line:#e5e5e7; --border:#d2d3d6; --hover:#f6f6f7;
+}
+.dark {
+  color-scheme:dark;
+  --bg:#171717; --ink:#f6f6f6; --body:#d9d9da; --sub:#afafb3;
+  --line:#343436; --border:#49494c; --hover:#262628;
+}
+* { box-sizing:border-box }
+body,.page {
+  margin:0; min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column;
+  font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+h1,h2,h3,p { margin:0 }
+button,textarea,select,a { color:inherit; font:inherit }
+button,a { cursor:pointer; padding:0; color:var(--sub); border:0; background:none; font-size:14px; text-decoration:none; white-space:nowrap }
+button:hover,a:hover { color:var(--ink) }
+button,a.primary { min-height:40px; display:inline-flex; align-items:center; justify-content:center }
+button:focus-visible,a:focus-visible,select:focus-visible { outline:2px solid var(--body); outline-offset:3px }
+svg { width:19px; height:19px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+header { display:flex; justify-content:flex-end; padding:18px clamp(20px,3.6vw,64px) 0 }
+nav,.bar,.switch,.input,.topline,.row,.option { display:flex; align-items:center }
+nav { gap:26px }
+nav button { color:var(--body) }
+#clear:hover,.row a:hover,.row button:hover { text-decoration:underline; text-underline-offset:4px }
+#theme { width:36px; margin-left:-10px; border-radius:6px; min-height:36px }
+#theme:hover,#x:hover { background:var(--hover) }
+main { width:min(688px,100% - 44px); margin:clamp(90px,23vh,300px) auto 60px }
+h1 { text-align:center; font-size:32px; font-weight:400; line-height:1.4 }
+.subtitle { text-align:center; font-size:15px; margin:10px 0 40px; color:var(--sub) }
+.bar,.row,.topline { justify-content:space-between }
+.switch { --gap:24px; gap:var(--gap); position:relative }
+.switch button { font-size:15px; position:relative }
+.switch button[aria-pressed=true] { color:var(--ink); font-weight:500 }
+.switch::after { content:""; position:absolute; left:0; width:calc((100% - var(--gap))/2); bottom:0; height:2px; background:var(--ink) }
+.multi .switch::after { transform:translateX(calc(100% + var(--gap))) }
+.tool { position:relative; display:block; margin-top:14px }
+#go { position:absolute; right:0; bottom:0; width:120px; padding:0 }
+.input { width:calc(100% - 132px); min-width:0; padding:5px 4px 5px 16px; align-items:flex-start; gap:12px; border:1px solid var(--border); border-radius:8px; color:var(--sub) }
+.input:focus-within { border-color:var(--ink) }
+.input svg { margin-top:10px }
+.input textarea { margin-top:7px }
+textarea { flex:1; min-width:0; height:26px; line-height:26px; border:none; background:none; outline:0; resize:none; color:var(--ink); padding:0; overflow:hidden; white-space:pre }
+textarea::placeholder { color:var(--sub); opacity:1 }
+#paste { min-height:40px; padding:0 14px; color:var(--body); border-radius:5px }
+#paste:hover { background:var(--hover) }
+.primary { background:var(--ink); color:var(--bg); height:52px; border-radius:8px; font-size:16px; padding:0 28px }
+.primary:hover { opacity:.83; color:var(--bg) }
+.primary:active { opacity:.7 }
+.multi .tool { padding-bottom:64px }
+.multi .input { width:100% }
+.multi textarea { height:129px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere }
+#message { margin-top:16px; line-height:1.8; font-size:14px; color:var(--body) }
+footer { font-size:13px; color:var(--sub); text-align:center; margin-top:auto; padding:12px 12px max(26px,env(safe-area-inset-bottom)) }
+footer span { margin:0 8px }
+dialog { padding:22px 24px 24px; width:min(448px,100% - 32px); max-height:90dvh; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:12px; overscroll-behavior:contain }
+dialog::backdrop { background:#0005 }
+h2 { font-size:20px; font-weight:500 }
+h3 { font-size:16px; font-weight:500; margin-top:18px }
+#x { width:36px; min-height:36px; border-radius:5px; margin-right:-6px }
+#x svg { width:22px; height:22px }
+#content { margin-top:14px }
+#content p { margin:6px 0 0; color:var(--sub); line-height:1.75; font-size:15px }
+video { width:100%; aspect-ratio:16/9; background:black; border-radius:6px; display:block }
+.option { margin:20px 0 14px; gap:12px }
+select { appearance:none; min-width:0; flex:1; padding:10px 26px 10px 12px; border-radius:6px; border:1px solid var(--border); font-size:15px; background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23888888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") right 9px center no-repeat }
+#content .primary { width:100%; height:46px }
+.row { padding:14px 0; gap:14px; border-bottom:1px solid var(--line); font-size:15px; overflow-wrap:anywhere }
+.row div { min-width:0 }
+.row small { display:block; font-size:13px; color:var(--sub); margin-top:3px }
+.row a,.row button { color:var(--ink) }
+#clear { margin:14px auto 0; display:flex }
+@media(max-width:600px) {
+  header { padding:10px 15px 0 }
+  nav { gap:20px }
+  main { margin-top:clamp(70px,17svh,160px) }
+  h1 { font-size:27px }
+  .subtitle { margin:8px 0 32px; font-size:14px }
+  .tool,.multi .tool { padding-bottom:62px }
+  #go { width:100% }
+  .input { width:100%; padding:4px 4px 4px 12px; gap:8px; min-height:50px }
+  .input svg { width:17px }
+  textarea::placeholder { font-size:14px }
+  #paste { padding-inline:10px }
+  .primary { height:48px }
+  footer { font-size:12px }
+  dialog { padding:18px }
+}
+@media(max-width:350px) { .input svg { display:none } .switch { --gap:16px } }
+@media(max-height:560px) { main { margin-top:30px } }
+
+/* The reveal is visual only. The live controls stay clickable beneath it. */
+#palette { position:fixed; inset:0; z-index:10; pointer-events:none; overflow:hidden }
+@keyframes panel-in {
+  from { opacity:0; transform:translateY(11px) scale(.975) }
+  to { opacity:1; transform:none }
+}
+@keyframes panel-out {
+  from { opacity:1; transform:none }
+  to { opacity:0; transform:translateY(6px) scale(.982) }
+}
+@keyframes shade { from { background-color:transparent } to { background-color:#0005 } }
+@keyframes rise { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
+@keyframes turn { from { transform:rotate(-55deg) scale(.75) } to { transform:none } }
+
+@media(prefers-reduced-motion:no-preference) {
+  :root { --ease:cubic-bezier(.22,.8,.25,1); --spring:cubic-bezier(.26,1.35,.45,1) }
+  main { animation:rise 290ms var(--ease) }
+  #message:not([hidden]) { animation:rise 180ms var(--ease) }
+  .switch::after { transition:transform 265ms var(--spring) }
+  button,a.primary {
+    transition:scale 160ms var(--spring),opacity 145ms ease,background-color 140ms ease;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  button:active,a.primary:active { scale:.95; transition-duration:70ms }
+  .primary:active { scale:.976 }
+  .page #theme svg { animation:turn 310ms var(--spring) }
+  .input { transition:border-color 155ms ease }
+  .input svg { transition:transform 220ms var(--spring) }
+  .input:focus-within svg { transform:rotate(-9deg) }
+  .switch button { transition:color 175ms ease,scale 150ms var(--spring) }
+  .input textarea { transition:height 285ms var(--ease) }
+  /* Leave space for the submit button before expanding the input sideways. */
+  @media(min-width:601px) {
+    .tool { transition:padding-bottom 165ms 125ms ease-in-out }
+    .multi .tool { transition:padding-bottom 160ms ease-in-out }
+    .input { transition:width 130ms ease-in-out,border-color 155ms ease }
+    .multi .input { transition:width 155ms 150ms var(--ease),border-color 155ms ease }
+  }
+  dialog[open] { animation:panel-in 225ms var(--ease) both }
+  dialog[open]::backdrop { animation:shade 195ms ease-out both }
+  dialog.exiting { animation:panel-out 145ms ease-in both; pointer-events:none }
+  dialog.exiting::backdrop { animation:shade 145ms ease-in reverse both }
+  .fade-theme body,.fade-theme button,.fade-theme .input,.fade-theme .switch::after,
+  .fade-theme .subtitle,.fade-theme footer,.fade-theme textarea,.fade-theme #message {
+    transition:color 225ms ease,background-color 225ms ease,border-color 225ms ease;
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  nav button:not(#theme), #demo { position:relative }
+  nav button:not(#theme)::after,#demo::after {
+    position:absolute; content:""; inset:auto 0 6px; height:1px;
+    background:currentColor; transform:scaleX(0); transform-origin:left;
+    transition:transform 170ms var(--ease);
+  }
+  nav button:not(#theme):hover::after,#demo:hover::after { transform:scaleX(1) }
+}
+#results {margin-top:28px}
+.result {border-top:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}
+.summary {display:flex;gap:16px;align-items:center}
+.summary img {width:110px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--hover)}
+.summary h3 {margin:0;line-height:1.5}
+.result p,.line {font-size:14px;color:var(--sub);margin-top:6px}
+.actions {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.actions select {min-width:135px;max-width:100%;height:42px;padding-block:7px}
+.actions button,.actions a,.minor {font:inherit;font-size:14px;min-height:42px;height:auto;display:inline-flex;align-items:center;justify-content:center;padding:0 13px;border:1px solid var(--border);border-radius:7px;color:var(--ink)}
+.actions .primary,.actions a.primary {background:var(--ink);color:var(--bg);border:0}
+button:disabled{opacity:.55;cursor:default}
+.actions a:hover,.minor:hover {opacity:.7}
+.actions button:not(.primary):hover {background:var(--hover)}
+.result progress {display:block;width:100%;height:5px;accent-color:var(--ink);margin-top:14px}
+.result video {margin:12px auto}
+button[hidden],a[hidden],progress[hidden]{display:none}
+@media(max-width:600px){
+  nav{gap:14px} nav button{font-size:13px}
+  .actions{gap:8px}.actions select{min-width:100%}
+  .actions button,.actions a{padding:0 10px}
+  .summary img{width:84px}
+}
+
+/* Video has a single action. Covers add direct download on the left. */
+.download-buttons {display:flex;gap:10px;align-items:center}
+.format-options select {min-width:100px;text-overflow:ellipsis}
+.format-options .download-buttons button {min-width:108px}
+.result-tools {margin-top:10px;gap:8px}
+.result-tools .format-size {margin-left:auto;color:var(--sub);font-size:14px}
+.result-tools .format-size:empty {display:none}
+#content .relay-confirm {display:grid;grid-template-columns:1fr 1.5fr}
+#content .relay-confirm button {width:auto;height:44px}
+@media(max-width:600px){
+  .format-options select {flex:1 0 100%;min-width:0;font-size:16px;height:44px}
+  .download-buttons {width:100%;gap:8px}
+  .format-options .download-buttons button {flex:1;min-width:0;min-height:44px}
+  .result-tools .format-size {font-size:13px}
+}
+

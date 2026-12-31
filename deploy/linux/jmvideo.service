@@ -1,0 +1,18 @@
+[Unit]
+Description=JMVideo
+After=network-online.target
+
+[Service]
+User=jmvideo
+Group=jmvideo
+WorkingDirectory=/opt/jmvideo
+ExecStart=/opt/jmvideo/.venv/bin/python -B /opt/jmvideo/run.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/jmvideo/logs /opt/jmvideo/temp
+
+[Install]
+WantedBy=multi-user.target

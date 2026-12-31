@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!run.py
+!config.example.json
+!frontend/
+!frontend/**
+!server/
+!server/*.py
+**/__pycache__/

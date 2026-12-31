@@ -1,0 +1,15 @@
+# 同域部署时保留这一段，替换为自己的域名
+video.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+
+# 如果采用静态前端分离部署，用下面这段替换上面一整段
+# api.example.com {
+#     @jm path /api/* /file/*
+#     handle @jm {
+#         reverse_proxy 127.0.0.1:8080
+#     }
+#     handle {
+#         respond 404
+#     }
+# }

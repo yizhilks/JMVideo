@@ -1,0 +1,16 @@
+{
+  "site_name": "JM视频解析",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "allowed_origins": [],
+  "max_parallel_parse": 3,
+  "max_batch": 20,
+  "max_file_mb": 512,
+  "max_temp_mb": 2048,
+  "reserve_disk_mb": 1024,
+  "cleanup_minutes": 30,
+  "parse_timeout_seconds": 80,
+  "relay_timeout_seconds": 1200,
+  "requests_per_minute": 120,
+  "outbound_mbps": 0
+}

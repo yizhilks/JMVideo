@@ -1,0 +1,9 @@
+services:
+  jmvideo:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    # 复制配置模板后，如需修改默认值，取消下面两行的注释
+    # volumes:
+    #   - ./config.json:/app/config.json:ro
